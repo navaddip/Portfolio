@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #050816;
+  --bg-secondary: #081225;
+  --gold-accent: #FFD700;
+  --gold-metallic: #D4AF37;
+  --electric-blue: #00BFFF;
+  --white: #FFFFFF;
+  --text-gray: #cbd5e1;
+  
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --glass-bg: rgba(8, 18, 37, 0.65);
+  --glass-border: rgba(212, 175, 55, 0.35);
+  --glass-glow: rgba(0, 191, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem; /* Reduced to standard premium size */
+  line-height: 1.6;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-accent) var(--bg-secondary);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-metallic);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-accent);
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* WebGL Canvas */
+.webgl-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: auto;
+}
+
+/* DOM Overlay Layout */
+.scroll-container {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.zone-section {
+  height: 100vh; /* Standard scroll zone height for tighter scroll transition feel */
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  padding: 2rem; /* Reduced padding from 3rem */
+}
+
+/* Glassmorphism Panel styles - Reduced size and padding */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 10px 32px 0 rgba(0, 0, 0, 0.45), inset 0 0 14px var(--glass-glow);
+  border-radius: 12px;
+  padding: 2rem; /* Reduced padding from 3rem */
+  pointer-events: auto;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--gold-accent);
+  box-shadow: 0 12px 40px 0 rgba(0, 191, 255, 0.25), inset 0 0 20px rgba(255, 215, 0, 0.15);
+}
+
+/* Scrollable container within glass panels */
+.panel-scroll-content {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 0.5rem;
+}
+
+/* Typography Scale - Clean, reduced sizes */
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--white);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.accent-text {
+  color: var(--gold-accent);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.blue-glow {
+  color: var(--electric-blue);
+  text-shadow: 0 0 8px rgba(0, 191, 255, 0.4);
+}
+
+/* Neon buttons - Reduced size */
+.btn-neon {
+  background: transparent;
+  color: var(--gold-metallic);
+  border: 1.5px solid var(--gold-metallic);
+  padding: 0.6rem 1.3rem; /* Reduced padding */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem; /* Reduced font size */
+  letter-spacing: 1px;
+  border-radius: 5px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-neon:hover {
+  color: var(--bg-primary);
+  background: var(--gold-accent);
+  box-shadow: 0 0 15px var(--gold-accent);
+  border-color: var(--gold-accent);
+}
+
+/* CRT style terminal styling */
+.crt-terminal {
+  background: rgba(5, 8, 22, 0.93);
+  border: 1.5px solid var(--electric-blue);
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem; /* Reduced font size */
+  border-radius: 10px;
+  padding: 1.5rem;
+  overflow-y: auto;
+  position: relative;
+}
+.crt-terminal::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
