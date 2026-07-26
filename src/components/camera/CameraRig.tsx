@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 
 // Define the camera travel spline path (10 core zones)
+// Define the camera travel spline path (11 core zones)
 export const cameraPoints = [
   new THREE.Vector3(0, 0, 12),       // Zone 0: Clean Landing
   new THREE.Vector3(-1.2, 0.5, 7.5), // Zone 1: About Me
@@ -14,7 +15,8 @@ export const cameraPoints = [
   new THREE.Vector3(-3.6, 0.8, -16), // Zone 6: Project 3 (Biomedical)
   new THREE.Vector3(-3.0, -1.0, -22),// Zone 7: Education
   new THREE.Vector3(4.0, 1.0, -28),  // Zone 8: Leadership Core
-  new THREE.Vector3(0, 0, -34),      // Zone 9: Contact Terminal
+  new THREE.Vector3(-2.0, 0.5, -34), // Zone 9: Contact Terminal
+  new THREE.Vector3(2.0, -0.5, -38),  // Zone 10: Direct Feedback Node
 ];
 
 // Define where the camera is looking at
@@ -28,11 +30,14 @@ export const targetPoints = [
   new THREE.Vector3(-4, 0.2, -20),   // Zone 6 target: Pedestal 3
   new THREE.Vector3(-3, -1.5, -28),  // Zone 7 target: Education panels
   new THREE.Vector3(3, 0.5, -32),    // Zone 8 target: Leadership core
-  new THREE.Vector3(0, 0, -38),      // Zone 9 target: CRT Screen
+  new THREE.Vector3(2, 0, -38),      // Zone 9 target: CRT Screen
+  new THREE.Vector3(-2, -1.0, -42),  // Zone 10 target: Feedback Terminal
 ];
 
 const cameraCurve = new THREE.CatmullRomCurve3(cameraPoints);
 const targetCurve = new THREE.CatmullRomCurve3(targetPoints);
+
+const TOTAL_ZONES = 11;
 
 export const CameraRig: React.FC = () => {
   const { scrollProgress, setActiveZone, isLoaded, prefersReducedMotion } = usePortfolioStore();
@@ -42,14 +47,13 @@ export const CameraRig: React.FC = () => {
   const currentTarget = useRef(new THREE.Vector3(0, 0, 5));
   const currentPosition = useRef(new THREE.Vector3(0, 0, 12));
 
-  // Determine active zone based on scroll progress (10 zones)
+  // Determine active zone based on scroll progress
   useEffect(() => {
     if (!isLoaded) return;
     
-    // Zone indices: 0 to 9
     const zoneIndex = Math.min(
-      9,
-      Math.floor(scrollProgress * 10)
+      TOTAL_ZONES - 1,
+      Math.floor(scrollProgress * TOTAL_ZONES)
     );
     setActiveZone(zoneIndex);
   }, [scrollProgress, setActiveZone, isLoaded]);
@@ -67,7 +71,7 @@ export const CameraRig: React.FC = () => {
 
     // Respect prefers-reduced-motion by snapping to zone keyframes
     if (prefersReducedMotion) {
-      const activeIdx = Math.min(9, Math.floor(scrollProgress * 10));
+      const activeIdx = Math.min(TOTAL_ZONES - 1, Math.floor(scrollProgress * TOTAL_ZONES));
       const targetPos = cameraPoints[activeIdx];
       const targetLook = targetPoints[activeIdx];
       

@@ -4,8 +4,10 @@ import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 
-const ZONE1_REVEAL_START = 0.03;
-const ZONE1_REVEAL_END = 0.08;
+const ZONE2_REVEAL_START = 0.15;
+const ZONE2_REVEAL_END = 0.22;
+const ZONE2_FADE_START = 0.28;
+const ZONE2_FADE_END = 0.35;
 
 export const ProfileImage3D: React.FC<{ position?: [number, number, number] }> = ({
   position = [2.2, 0.2, 0.5],
@@ -19,14 +21,19 @@ export const ProfileImage3D: React.FC<{ position?: [number, number, number] }> =
   useFrame(() => {
     if (!groupRef.current) return;
 
-    const t = THREE.MathUtils.clamp(
-      (scrollProgress - ZONE1_REVEAL_START) / (ZONE1_REVEAL_END - ZONE1_REVEAL_START),
-      0,
-      1
-    );
-    const eased = prefersReducedMotion ? (t > 0 ? 1 : 0) : t * t * (3 - 2 * t);
-    const scale = eased;
-    const opacity = eased;
+    let opacity = 0;
+    if (scrollProgress >= ZONE2_REVEAL_START && scrollProgress <= ZONE2_FADE_END) {
+      if (scrollProgress < ZONE2_REVEAL_END) {
+        const t = (scrollProgress - ZONE2_REVEAL_START) / (ZONE2_REVEAL_END - ZONE2_REVEAL_START);
+        opacity = prefersReducedMotion ? 1 : t * t * (3 - 2 * t);
+      } else if (scrollProgress <= ZONE2_FADE_START) {
+        opacity = 1;
+      } else {
+        const t = 1 - (scrollProgress - ZONE2_FADE_START) / (ZONE2_FADE_END - ZONE2_FADE_START);
+        opacity = prefersReducedMotion ? 0 : t * t * (3 - 2 * t);
+      }
+    }
+    const scale = opacity;
 
     groupRef.current.scale.setScalar(scale);
     groupRef.current.visible = opacity > 0.001;

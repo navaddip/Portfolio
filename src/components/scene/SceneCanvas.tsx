@@ -1,15 +1,33 @@
-import React, { Suspense } from 'react';
+import React, { useRef } from 'react';
 import * as THREE from 'three';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
 import { CameraRig } from '../camera/CameraRig';
 import { InitiationZone } from '../../scenes/Zone1_Initiation/InitiationZone';
-import { ProfileImage3D } from '../../scenes/Zone2_CommandCenter/ProfileImage3D';
 
 interface SceneCanvasProps {
   isMobile: boolean;
   isLowPower: boolean;
 }
+
+const SpinningMesh: React.FC<{ children: React.ReactNode; speed?: number; position?: [number, number, number] }> = ({
+  children,
+  speed = 1,
+  position = [0, 0, 0],
+}) => {
+  const ref = useRef<THREE.Mesh>(null);
+  useFrame((_, delta) => {
+    if (ref.current) {
+      ref.current.rotation.x += delta * 0.5 * speed;
+      ref.current.rotation.y += delta * 0.9 * speed;
+    }
+  });
+  return (
+    <mesh ref={ref} position={position}>
+      {children}
+    </mesh>
+  );
+};
 
 const ConduitTube: React.FC<{
   from: [number, number, number];
@@ -80,10 +98,10 @@ const Placeholders: React.FC<{ isLowPower: boolean }> = ({ isLowPower }) => {
       </group>
 
       <group position={[2, 0.5, -4]}>
-        <mesh>
+        <SpinningMesh speed={0.8}>
           <sphereGeometry args={[1.0, sphereSegments, sphereSegments]} />
           <meshStandardMaterial color="#00BFFF" wireframe emissive="#00BFFF" emissiveIntensity={0.35} />
-        </mesh>
+        </SpinningMesh>
       </group>
 
       <group position={[0, 0, 0]}>
@@ -97,12 +115,12 @@ const Placeholders: React.FC<{ isLowPower: boolean }> = ({ isLowPower }) => {
               <cylinderGeometry args={[0.5, 0.6, 1.0, sphereSegments]} />
               <meshStandardMaterial color="#0b1329" metalness={0.7} roughness={0.3} />
             </mesh>
-            <mesh position={[0, 0.7, 0]}>
+            <SpinningMesh position={[0, 0.7, 0]} speed={1.2}>
               {geo === 'dodecahedron' && <dodecahedronGeometry args={[0.2]} />}
               {geo === 'octahedron' && <octahedronGeometry args={[0.2]} />}
               {geo === 'icosahedron' && <icosahedronGeometry args={[0.2]} />}
               <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.0} wireframe />
-            </mesh>
+            </SpinningMesh>
           </group>
         ))}
       </group>
@@ -123,10 +141,10 @@ const Placeholders: React.FC<{ isLowPower: boolean }> = ({ isLowPower }) => {
       </group>
 
       <group position={[3.5, 0.8, -32]}>
-        <mesh>
+        <SpinningMesh speed={0.9}>
           <sphereGeometry args={[0.6, isLowPower ? 16 : 32, isLowPower ? 16 : 32]} />
           <meshStandardMaterial color="#FFD700" wireframe emissive="#FFD700" emissiveIntensity={0.6} />
-        </mesh>
+        </SpinningMesh>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <ringGeometry args={[1.1, 1.2, isLowPower ? 16 : 32]} />
           <meshBasicMaterial color="#00BFFF" side={THREE.DoubleSide} />
@@ -184,10 +202,6 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({ isMobile, isLowPower }
         <Stars radius={80} depth={40} count={starCount} factor={3.5} saturation={0.5} fade speed={1} />
 
         <InitiationZone position={[0, 0, 0.5]} isLowPower={isLowPower} />
-
-        <Suspense fallback={null}>
-          <ProfileImage3D position={[2.2, 0.2, 3.5]} />
-        </Suspense>
 
         <Placeholders isLowPower={isLowPower} />
       </Canvas>

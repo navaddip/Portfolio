@@ -48,6 +48,10 @@ export const BootSequence: React.FC = () => {
   }, [logs.length]);
 
   const handleInitialize = () => {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     setLoaded(true);
   };
 

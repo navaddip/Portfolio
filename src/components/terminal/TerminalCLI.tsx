@@ -71,6 +71,7 @@ export const TerminalCLI: React.FC = () => {
       case 'contact':
         addTerminalHistory({ text: 'Contact Details (Click to connect):', type: 'info' });
         addTerminalHistory({ text: '📧 Email: chowdarynavaddip@gmail.com', type: 'link', linkUrl: 'mailto:chowdarynavaddip@gmail.com' });
+        addTerminalHistory({ text: '📱 Phone: +91 9012636465', type: 'link', linkUrl: 'tel:+919012636465' });
         addTerminalHistory({ text: '🌐 GitHub: github.com/navaddip', type: 'link', linkUrl: 'https://github.com/navaddip' });
         addTerminalHistory({ text: '🔗 LinkedIn: linkedin.com/in/navaddip', type: 'link', linkUrl: 'https://linkedin.com/in/navaddip' });
         break;
