@@ -109,9 +109,9 @@ export const PortfolioOverlay: React.FC = () => {
         <motion.div
           className="about-container"
           animate={{
-            opacity: scrollProgress >= 0.07 ? 1 : 0,
-            y: scrollProgress >= 0.07 ? 0 : 30,
-            pointerEvents: scrollProgress >= 0.07 ? 'auto' : 'none',
+            opacity: scrollProgress >= 0.02 ? 1 : 0,
+            y: scrollProgress >= 0.02 ? 0 : 30,
+            pointerEvents: scrollProgress >= 0.02 ? 'auto' : 'none',
           }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
         >
