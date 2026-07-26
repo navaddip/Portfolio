@@ -11,20 +11,15 @@ export const BootSequence: React.FC = () => {
     'SYSTEM READY. INITIALIZING...',
     'DETECTING GRAPHICS ENGINE...',
     'WEBGL 2.0 ACTIVATED [GPU ACCELERATION: ON]',
-    'ALLOCATING NEURAL MEMORY (16GB VRAM PROXED)...',
-    'COMPILING CUSTOM GLSL HOLOGRAPHIC SHADERS...',
-    'RESOLVING DYNAMIC DUST PARTICLE FIELDS...',
-    'LOADING SPATIAL COMPONENT: COMMAND DESK...',
-    'LOADING SPATIAL COMPONENT: NEURAL NEXUS...',
+    'LOADING SPATIAL COMPONENTS...',
     'CALIBRATING CAMERA TRAVEL PATH...',
-    'SECURE HOLOGRAPHIC CONNECTION ESTABLISHED.'
+    'SECURE HOLOGRAPHIC CONNECTION ESTABLISHED.',
   ];
 
-  // Simulating loading progress and logs
   useEffect(() => {
     let progress = 0;
     const interval = setInterval(() => {
-      progress += Math.floor(Math.random() * 8) + 4;
+      progress += Math.floor(Math.random() * 12) + 8;
       if (progress >= 100) {
         progress = 100;
         clearInterval(interval);
@@ -33,23 +28,24 @@ export const BootSequence: React.FC = () => {
       } else {
         setLoadingProgress(progress);
       }
-    }, 180);
+    }, 90);
 
     return () => clearInterval(interval);
   }, [setLoadingProgress]);
 
   useEffect(() => {
     const logInterval = setInterval(() => {
-      const currentLogCount = bootLogs.length;
-      if (currentLogCount < logs.length) {
-        setBootLogs((prev) => [...prev, logs[currentLogCount]]);
-      } else {
-        clearInterval(logInterval);
-      }
-    }, 400);
+      setBootLogs((prev) => {
+        if (prev.length >= logs.length) {
+          clearInterval(logInterval);
+          return prev;
+        }
+        return [...prev, logs[prev.length]];
+      });
+    }, 220);
 
     return () => clearInterval(logInterval);
-  }, [bootLogs]);
+  }, [logs.length]);
 
   const handleInitialize = () => {
     setLoaded(true);
@@ -60,26 +56,25 @@ export const BootSequence: React.FC = () => {
       {!isLoaded && (
         <motion.div
           key="boot-screen"
+          className="boot-screen"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 1.0, ease: 'easeInOut' } }}
+          exit={{ opacity: 0, transition: { duration: 0.6, ease: 'easeInOut' } }}
           style={{
             position: 'fixed',
             top: 0,
             left: 0,
             width: '100vw',
-            height: '100vh',
             backgroundColor: '#050816',
             zIndex: 9999,
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: 'var(--font-body)',
             padding: '2rem',
             overflow: 'hidden',
           }}
         >
-          {/* Cyber grid background layer */}
           <div
             style={{
               position: 'absolute',
@@ -99,111 +94,99 @@ export const BootSequence: React.FC = () => {
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: '2.5rem',
+              gap: '2rem',
               width: '100%',
               maxWidth: '550px',
               zIndex: 10,
             }}
           >
-            {/* Holographic Circular Loading Spinner */}
-            <div style={{ position: 'relative', width: '150px', height: '150px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-              {/* Outer spinning ring */}
+            <div style={{ position: 'relative', width: '130px', height: '130px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 8, ease: 'linear' }}
-                style={{
-                  position: 'absolute',
-                  width: '140px',
-                  height: '140px',
-                  borderRadius: '50%',
-                  border: '1.5px dashed rgba(0, 191, 255, 0.4)',
-                  boxShadow: '0 0 15px rgba(0, 191, 255, 0.1)',
-                }}
-              />
-              
-              {/* Inner counter-spinning ring */}
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ repeat: Infinity, duration: 4, ease: 'linear' }}
+                transition={{ repeat: Infinity, duration: 6, ease: 'linear' }}
                 style={{
                   position: 'absolute',
                   width: '120px',
                   height: '120px',
                   borderRadius: '50%',
-                  border: '2px dashed rgba(255, 215, 0, 0.3)',
+                  border: '1.5px dashed rgba(0, 191, 255, 0.4)',
                 }}
               />
 
-              {/* Core SVG Progress Ring */}
-              <svg width="150" height="150" viewBox="0 0 150 150" style={{ transform: 'rotate(-90deg)', position: 'absolute' }}>
-                <circle cx="75" cy="75" r="64" fill="none" stroke="rgba(0,191,255,0.05)" strokeWidth="4" />
+              <svg width="130" height="130" viewBox="0 0 130 130" style={{ transform: 'rotate(-90deg)', position: 'absolute' }}>
+                <circle cx="65" cy="65" r="54" fill="none" stroke="rgba(0,191,255,0.05)" strokeWidth="4" />
                 <motion.circle
-                  cx="75"
-                  cy="75"
-                  r="64"
+                  cx="65"
+                  cy="65"
+                  r="54"
                   fill="none"
                   stroke={showButton ? 'var(--gold-accent)' : 'var(--electric-blue)'}
                   strokeWidth="4"
-                  strokeDasharray={2 * Math.PI * 64}
-                  strokeDashoffset={2 * Math.PI * 64 * (1 - loadingProgress / 100)}
+                  strokeDasharray={2 * Math.PI * 54}
+                  strokeDashoffset={2 * Math.PI * 54 * (1 - loadingProgress / 100)}
                   strokeLinecap="round"
                   style={{
-                    filter: showButton 
-                      ? 'drop-shadow(0 0 8px var(--gold-accent))' 
+                    filter: showButton
+                      ? 'drop-shadow(0 0 8px var(--gold-accent))'
                       : 'drop-shadow(0 0 8px var(--electric-blue))',
                     transition: 'stroke 0.3s ease',
                   }}
                 />
               </svg>
 
-              {/* Center digital counter */}
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 5 }}>
-                <span style={{ fontSize: '1.8rem', fontWeight: 800, fontFamily: 'var(--font-display)', color: showButton ? 'var(--gold-accent)' : 'var(--white)', textShadow: '0 0 10px rgba(255,255,255,0.2)' }}>
+                <span
+                  style={{
+                    fontSize: '1.5rem',
+                    fontWeight: 800,
+                    fontFamily: 'var(--font-display)',
+                    color: showButton ? 'var(--gold-accent)' : 'var(--white)',
+                  }}
+                >
                   {loadingProgress}%
-                </span>
-                <span style={{ fontSize: '0.65rem', letterSpacing: '2px', color: 'rgba(255, 255, 255, 0.4)', textTransform: 'uppercase', marginTop: '-3px' }}>
-                  System
                 </span>
               </div>
             </div>
 
-            {/* Glowing diagnostics logger block */}
             <div
               className="glass-panel"
               style={{
                 width: '100%',
-                padding: '1.25rem',
+                padding: '1rem',
                 borderColor: showButton ? 'rgba(255, 215, 0, 0.3)' : 'rgba(0, 191, 255, 0.2)',
                 background: 'rgba(5, 8, 22, 0.85)',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '0.6rem',
-                boxShadow: showButton 
-                  ? '0 0 25px rgba(255, 215, 0, 0.15)' 
-                  : '0 8px 32px 0 rgba(0, 0, 0, 0.4)',
+                gap: '0.5rem',
               }}
             >
-              {/* Header */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.5rem', marginBottom: '0.2rem' }}>
-                <span className="accent-text" style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '2px' }}>
-                  LAB MODULE INITIALIZER v1.2
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  borderBottom: '1px solid rgba(255,255,255,0.08)',
+                  paddingBottom: '0.4rem',
+                }}
+              >
+                <span className="accent-text text-label" style={{ fontWeight: 700, letterSpacing: '2px' }}>
+                  LAB MODULE INITIALIZER
                 </span>
-                <span className="blue-glow" style={{ fontSize: '0.75rem', fontFamily: 'monospace' }}>
+                <span className="blue-glow text-label" style={{ fontFamily: 'monospace' }}>
                   ONLINE
                 </span>
               </div>
 
-              {/* Logs */}
               <div
                 style={{
-                  height: '110px',
+                  height: '90px',
                   fontFamily: 'monospace',
-                  fontSize: '0.78rem',
+                  fontSize: '0.75rem',
                   color: 'rgba(255,255,255,0.65)',
                   overflowY: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '0.35rem',
+                  gap: '0.3rem',
                 }}
               >
                 {bootLogs.map((log, index) => (
@@ -224,12 +207,11 @@ export const BootSequence: React.FC = () => {
               </div>
             </div>
 
-            {/* Launch button */}
-            <div style={{ width: '100%', minHeight: '50px', display: 'flex', justifyContent: 'center' }}>
+            <div style={{ width: '100%', minHeight: '46px', display: 'flex', justifyContent: 'center' }}>
               <AnimatePresence>
                 {showButton && (
                   <motion.button
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     whileHover={{ scale: 1.02 }}
@@ -238,7 +220,7 @@ export const BootSequence: React.FC = () => {
                     className="btn-neon"
                     style={{
                       width: '100%',
-                      padding: '0.85rem',
+                      padding: '0.75rem',
                       textTransform: 'uppercase',
                       fontSize: '0.85rem',
                       letterSpacing: '3px',
@@ -246,7 +228,7 @@ export const BootSequence: React.FC = () => {
                       color: 'var(--gold-accent)',
                     }}
                   >
-                    ENTER LABORATORY
+                    Enter Laboratory
                   </motion.button>
                 )}
               </AnimatePresence>

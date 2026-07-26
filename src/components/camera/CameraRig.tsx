@@ -81,11 +81,11 @@ export const CameraRig: React.FC = () => {
     const targetLook = targetCurve.getPointAt(scrollProgress);
 
     // Smoothly interpolate (lerp) camera position
-    currentPosition.current.lerp(targetPos, 0.05);
+    currentPosition.current.lerp(targetPos, 0.08);
     camera.position.copy(currentPosition.current);
 
     // Smoothly interpolate (lerp) lookAt target
-    currentTarget.current.lerp(targetLook, 0.05);
+    currentTarget.current.lerp(targetLook, 0.08);
     camera.lookAt(currentTarget.current);
   });
 

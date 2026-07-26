@@ -1,32 +1,65 @@
-# React + TypeScript + Vite
+# Spatial AI Laboratory — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A scroll-driven 3D portfolio built with **React**, **Three.js**, and **React Three Fiber**. Scroll position drives a camera spline through ten thematic zones while glassmorphism HTML panels reveal professional content over an immersive spatial laboratory scene.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Scroll-driven camera rig** — Catmull-Rom spline path through 10 portfolio zones
+- **Glassmorphism UI overlay** — Navy/gold/electric-blue aesthetic with responsive breakpoints
+- **Interactive CRT terminal** — CLI-style commands for about, skills, projects, and contact
+- **Accessibility** — Respects `prefers-reduced-motion`; static HTML fallback when WebGL is unavailable
+- **Mobile optimized** — Dynamic viewport units, touch scroll, reduced 3D fidelity on low-power devices
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 18 + TypeScript
+- Vite 5
+- @react-three/fiber + @react-three/drei
+- Framer Motion
+- Zustand
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173) in your browser.
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Environment Variables
+
+| Variable | Description |
+|---|---|
+| `VITE_FORMSPREE_ID` | Optional [Formspree](https://formspree.io) form ID for contact form submissions. Without it, the form opens the visitor's email client instead. |
+
+Create a `.env` file in the project root:
+
+```
+VITE_FORMSPREE_ID=your_form_id_here
+```
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── camera/       CameraRig scroll spline
+│   ├── overlay/      HTML zone panels
+│   ├── scene/        Lazy-loaded R3F Canvas
+│   ├── terminal/     CRT CLI component
+│   └── fallback/     Static no-WebGL view
+├── scenes/           Zone-specific 3D meshes
+└── store/            Zustand global state
+```
+
+## License
+
+Private portfolio project — all rights reserved.
