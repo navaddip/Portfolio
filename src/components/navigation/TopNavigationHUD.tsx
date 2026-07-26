@@ -42,13 +42,25 @@ export const TopNavigationHUD: React.FC = () => {
 
   const currentFontTheme = FONT_THEMES[themeIndex];
 
-  return (
-    <header className="top-hud">
-      <div className="top-hud__brand">
-        <span className="top-hud__status-dot" />
-        <span className="top-hud__title">NAVADDIP // AI LAB</span>
-        <span className="top-hud__badge">ZONE 0{activeZoneIndex}</span>
-      </div>
+    const scrollPercent = Math.round(scrollProgress * 100);
+
+    return (
+      <header className="top-hud">
+        <div className="top-hud__brand">
+          <span className="top-hud__status-dot" />
+          <span className="top-hud__title">NAVADDIP // AI LAB</span>
+          <span className="top-hud__badge">ZONE 0{activeZoneIndex}</span>
+          <span
+            className="top-hud__badge"
+            style={{
+              background: 'rgba(0, 191, 255, 0.12)',
+              borderColor: 'rgba(0, 191, 255, 0.3)',
+              color: 'var(--electric-blue)',
+            }}
+          >
+            {scrollPercent}%
+          </span>
+        </div>
 
       <nav className="top-hud__nav">
         {NAV_ITEMS.map((item) => {

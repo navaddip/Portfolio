@@ -12,16 +12,13 @@ export const TerminalCLI: React.FC = () => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [terminalHistory]);
 
-  const handleCommand = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cmd = inputVal.trim().toLowerCase();
-    if (!cmd) return;
+  const runCmdString = (cmd: string) => {
+    const trimmed = cmd.trim().toLowerCase();
+    if (!trimmed) return;
 
-    // Log the user's typed command
-    addTerminalHistory({ text: `> ${inputVal}`, type: 'normal' });
-    setInputVal('');
+    addTerminalHistory({ text: `> ${trimmed}`, type: 'normal' });
 
-    switch (cmd) {
+    switch (trimmed) {
       case 'help':
         addTerminalHistory({ text: 'Available commands:', type: 'info' });
         addTerminalHistory({ text: '  about    - Show professional profile summary', type: 'normal' });
@@ -34,32 +31,30 @@ export const TerminalCLI: React.FC = () => {
 
       case 'about':
         addTerminalHistory({ text: 'NAVADDIP CHOWDARY - Applied AI/ML Student', type: 'info' });
-        addTerminalHistory({ text: 'B.Tech in Computer Science and Engineering (AI) at Amrita Vishwa Vidyapeetham, Coimbatore (Aug 2023 - Present) - CGPA: 6.2', type: 'normal' });
-        addTerminalHistory({ text: 'Profile: Building explainable, end-to-end AI systems across computer vision, NLP, and multimodal deep learning.', type: 'normal' });
-        addTerminalHistory({ text: 'Leadership: AI Branch Coordinator, Gokulastami 2025 (led team of 40 volunteers, organizing technical initiatives for 1000+ students)', type: 'normal' });
+        addTerminalHistory({ text: 'B.Tech CSE (AI) at Amrita Vishwa Vidyapeetham, Coimbatore (2023 - Present)', type: 'normal' });
+        addTerminalHistory({ text: 'Profile: Building explainable, end-to-end AI systems across CV, NLP, and multimodal deep learning.', type: 'normal' });
         break;
 
       case 'skills':
         addTerminalHistory({ text: 'Technical Skills Matrix:', type: 'info' });
-        addTerminalHistory({ text: '  Languages: Java, C, C++, Python, MATLAB, SQL', type: 'normal' });
-        addTerminalHistory({ text: '  Frameworks: TensorFlow, PyTorch, Scikit-learn, OpenCV, Flask, Streamlit', type: 'normal' });
-        addTerminalHistory({ text: '  Databases: MySQL, SQLite', type: 'normal' });
-        addTerminalHistory({ text: '  Dev Tools: Git, GitHub, Docker (Basics), Linux, VS Code', type: 'normal' });
+        addTerminalHistory({ text: '  Languages: Python, Java, C, C++, MATLAB, SQL', type: 'normal' });
+        addTerminalHistory({ text: '  Frameworks: PyTorch, TensorFlow, Scikit-learn, OpenCV, Flask, Streamlit', type: 'normal' });
+        addTerminalHistory({ text: '  Tools: Docker, Git, GitHub, Linux, MySQL, SQLite', type: 'normal' });
         break;
 
       case 'projects':
-        addTerminalHistory({ text: 'Featured Projects:', type: 'info' });
-        addTerminalHistory({ text: '  1. Real-Time Grammar Error Detection & Correction (CFG & PDA)', type: 'normal' });
-        addTerminalHistory({ text: '  2. Smart IoT-Based Crop Yield Prediction (Random Forest, XGBoost, Flask API)', type: 'normal' });
-        addTerminalHistory({ text: '  3. Biomedical Image Analytics for Disease Detection (CNN, OpenCV, FFT)', type: 'normal' });
-        addTerminalHistory({ text: 'Scroll up to view the Projects pedestals inside the spatial AI lab!', type: 'success' });
+        addTerminalHistory({ text: 'Featured AI Projects:', type: 'info' });
+        addTerminalHistory({ text: '  1. Grammar Error Detection & Correction (CFG & PDA)', type: 'normal' });
+        addTerminalHistory({ text: '  2. Smart IoT Crop Yield Prediction (Random Forest, XGBoost, Flask)', type: 'normal' });
+        addTerminalHistory({ text: '  3. Biomedical Image Analytics (CNN, OpenCV, FFT)', type: 'normal' });
+        addTerminalHistory({ text: '  4. Smart Assistive Navigation Robot (Sensor Fusion, Audio Alerts)', type: 'normal' });
+        addTerminalHistory({ text: '  5. Amrita Canteen Management System (Flask, MySQL)', type: 'normal' });
+        addTerminalHistory({ text: '  6. MedAgent Multimodal AI (Upcoming Research)', type: 'normal' });
         break;
 
       case 'resume':
         addTerminalHistory({ text: 'Initiating resume download...', type: 'success' });
         addTerminalHistory({ text: 'Download Resume PDF', type: 'link', linkUrl: '/resume.pdf' });
-        
-        // Auto trigger download
         const link = document.createElement('a');
         link.href = '/resume.pdf';
         link.download = 'Navaddip_Chowdary_Resume.pdf';
@@ -69,16 +64,11 @@ export const TerminalCLI: React.FC = () => {
         break;
 
       case 'contact':
-        addTerminalHistory({ text: 'Contact Details (Click to connect):', type: 'info' });
-        addTerminalHistory({ text: '📧 Email: chowdarynavaddip@gmail.com', type: 'link', linkUrl: 'mailto:chowdarynavaddip@gmail.com' });
-        addTerminalHistory({ text: '📱 Phone: +91 9012636465', type: 'link', linkUrl: 'tel:+919012636465' });
-        addTerminalHistory({ text: '🌐 GitHub: github.com/navaddip', type: 'link', linkUrl: 'https://github.com/navaddip' });
-        addTerminalHistory({ text: '🔗 LinkedIn: linkedin.com/in/navaddip', type: 'link', linkUrl: 'https://linkedin.com/in/navaddip' });
-        break;
-
-      case 'github':
-        addTerminalHistory({ text: 'Opening GitHub profile...', type: 'success' });
-        window.open('https://github.com/navaddip', '_blank');
+        addTerminalHistory({ text: 'Direct Contacts:', type: 'info' });
+        addTerminalHistory({ text: '  ✉️ Email: chowdarynavaddip@gmail.com', type: 'normal' });
+        addTerminalHistory({ text: '  📱 Phone / WhatsApp: +91 9012636465', type: 'normal' });
+        addTerminalHistory({ text: '  💻 GitHub: https://github.com/navaddip', type: 'normal' });
+        addTerminalHistory({ text: '  🔗 LinkedIn: https://linkedin.com/in/navaddip', type: 'normal' });
         break;
 
       case 'clear':
@@ -86,15 +76,44 @@ export const TerminalCLI: React.FC = () => {
         break;
 
       default:
-        addTerminalHistory({ text: `Command not found: "${cmd}". Type "help" for a list of available commands.`, type: 'error' });
+        addTerminalHistory({ text: `Command not recognized: '${trimmed}'. Type 'help' for commands.`, type: 'error' });
+        break;
     }
   };
 
+  const handleCommand = (e: React.FormEvent) => {
+    e.preventDefault();
+    runCmdString(inputVal);
+    setInputVal('');
+  };
+
   return (
-    <div className="glass-panel crt-terminal" style={{ maxWidth: '650px', width: '100%', display: 'flex', flexDirection: 'column', gap: '1rem', height: '350px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', borderBottom: '1px solid var(--electric-blue)', paddingBottom: '0.5rem' }}>
-        <Terminal className="blue-glow" size={20} />
-        <span className="blue-glow" style={{ fontSize: '0.9rem', fontWeight: 600 }}>CRT AI Terminal</span>
+    <div className="glass-panel crt-terminal" style={{ maxWidth: '760px', width: '100%', display: 'flex', flexDirection: 'column', gap: '0.85rem', height: '370px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--electric-blue)', paddingBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <Terminal className="blue-glow" size={20} />
+          <span className="blue-glow" style={{ fontSize: '0.9rem', fontWeight: 600 }}>CRT AI Terminal</span>
+        </div>
+        <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+          {['help', 'skills', 'projects', 'contact', 'clear'].map((cmd) => (
+            <button
+              key={cmd}
+              type="button"
+              onClick={() => runCmdString(cmd)}
+              className="skill-tag"
+              style={{
+                fontSize: '0.7rem',
+                padding: '0.15rem 0.45rem',
+                background: 'rgba(0, 191, 255, 0.1)',
+                border: '1px solid rgba(0, 191, 255, 0.3)',
+                color: 'var(--electric-blue)',
+                cursor: 'pointer',
+              }}
+            >
+              &gt; {cmd}
+            </button>
+          ))}
+        </div>
       </div>
       
       {/* Console log history */}
