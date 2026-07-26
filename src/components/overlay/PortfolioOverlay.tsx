@@ -15,6 +15,7 @@ import {
   Send,
   Sparkles,
   Phone,
+  ArrowUp,
 } from 'lucide-react';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import { TerminalCLI } from '../terminal/TerminalCLI';
@@ -716,6 +717,77 @@ export const PortfolioOverlay: React.FC = () => {
                 )}
               </button>
             </form>
+          </div>
+        </div>
+      </div>
+
+      {/* Zone 11: Funny End Card & WhatsApp / Go to Top */}
+      <div className="zone-section zone-section--center" style={{ pointerEvents: 'auto' }}>
+        <div
+          className="glass-panel glass-panel--lg"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            textAlign: 'center',
+            gap: '1rem',
+            maxWidth: 'min(640px, 92vw)',
+            border: '2px solid var(--gold-accent)',
+            boxShadow: '0 0 35px rgba(255, 215, 0, 0.3)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}>
+            <Sparkles size={24} color="var(--gold-accent)" />
+            <h2 className="display-title display-title--section" style={{ fontSize: '1.4rem', margin: 0 }}>
+              🎉 100% Explored!
+            </h2>
+          </div>
+
+          <p className="text-body-sm" style={{ fontSize: '0.95rem', lineHeight: 1.6, color: 'rgba(255,255,255,0.92)' }}>
+            Congratulations! You scrolled through my entire neural network! 🤖<br />
+            You've officially seen all my AI research, projects, skills, and lab experiments.
+          </p>
+
+          <div className="accent-text text-label" style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+            Want to know more or build awesome AI systems together?
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '0.25rem' }}>
+            <a
+              href="https://wa.me/919012636465?text=Hi%20Navaddip,%20I%20saw%20your%20portfolio!"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-neon"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                fontSize: 'var(--text-base)',
+                textDecoration: 'none',
+                padding: '0.65rem 1.35rem',
+                background: 'rgba(37, 211, 102, 0.15)',
+                borderColor: '#25D366',
+                color: '#25D366',
+                boxShadow: '0 0 14px rgba(37, 211, 102, 0.3)',
+              }}
+            >
+              <MessageSquare size={16} /> WhatsApp: +91 9012636465
+            </a>
+
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="btn-neon"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                fontSize: 'var(--text-base)',
+                padding: '0.65rem 1.35rem',
+                cursor: 'pointer',
+              }}
+            >
+              <ArrowUp size={16} /> Go to Top 🚀
+            </button>
           </div>
         </div>
       </div>
