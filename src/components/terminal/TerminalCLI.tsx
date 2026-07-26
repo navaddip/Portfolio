@@ -158,7 +158,6 @@ export const TerminalCLI: React.FC = () => {
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
           placeholder="Type command..."
-          autoFocus
           style={{
             background: 'transparent',
             border: 'none',
